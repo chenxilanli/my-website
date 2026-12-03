@@ -1,0 +1,50 @@
+﻿body {
+    background-color:#eff1f5;
+    font-family:微软雅黑;
+}
+h4{
+    color:#ffd800;
+}
+button{
+    background-color:#007bff;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:background 0.3s;
+}
+button:hover{
+    background-color:#0056b3;
+}
+
+
+/*与class配合*/
+.textHeight{
+    font-family:微软雅黑;
+    font-size:30px;
+    color:green;
+}
+
+/*这个样式仅能在h5标题中使用,同样与class配合*/
+h5.center {
+    color:paleturquoise;
+}
+
+/*与唯一标识符id配合*/
+#textFile{
+    color:indigo;
+}
+
+.card{
+    background-color:white;
+    width:auto;
+    height:auto;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+
+
