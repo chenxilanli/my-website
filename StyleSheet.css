@@ -1,50 +1,255 @@
 ﻿body {
-    background-color:#eff1f5;
-    font-family:微软雅黑;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f7fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 1.5rem;
+    margin: 10px;
+    text-align: center;
 }
-h4{
-    color:#ffd800;
+
+/* 主卡片容器 */
+.card {
+    width: 100%;
+    height: 100%;
+    background: #e0ebe9;
+    border-radius: 2rem;
+    box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.15), 0 8px 16px -6px rgba(0, 0, 0, 0.05);
+    padding: 2rem 2rem 2.5rem;
+    transition: all 0.2s;
 }
-button{
-    background-color:#007bff;
-    color:white;
-    border:none;
-    padding:10px 20px;
-    border-radius:5px;
-    cursor:pointer;
-    transition:background 0.3s;
+
+/* 顶部导航区：选项一排 */
+.nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    border-bottom: 2px solid #e9eef3;
+    padding-bottom: 0.25rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap; /* 小屏幕自动换行 */
 }
-button:hover{
-    background-color:#0056b3;
+
+/* 每个选项按钮 */
+.tab-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0.85rem 1.8rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #5b6f87;
+    cursor: pointer;
+    border-radius: 4rem;
+    transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+    letter-spacing: 0;
+    position: relative;
+    bottom: -2px; /* 让下边框与导航底线融合 */
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+
+/* 悬停效果 */
+.tab-btn:hover {
+    color: #1e2b3a;
+    background: #f0f4fa;
+}
+
+/* 激活状态 —— 下边框高亮 + 背景微光 */
+.tab-btn.active {
+    color: #0b5ed7;
+    background: #f0f7ff;
+    font-weight: 700;
+}
+
+/* 页面内容区域：不同页面切换 */
+.page-container {
+    position: relative;
+    min-height: 300px; /* 保证空内容也有高度 */
+}
+
+/* 每个页面区块 */
+.page {
+    display: none; /* 默认隐藏 */
+    animation: fadeIn 0.3s ease;
+    text-align: center;
+}
+
+/* 激活的页面显示 */
+.page.active {
+    display: block;
+}
+
+/* 内容样式（纯演示，可任意替换） */
+.page h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #1e2b3a;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.page p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #33475b;
+    margin-bottom: 1.2rem;
+}
+
+.page .badge {
+    display: inline-block;
+    background: #e9eef3;
+    padding: 0.4rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2c3e50;
+    letter-spacing: 0;
+}
+
+/* 为每个页面添加一点个性色 */
+.page[data-page="home"] .badge {
+    background: #dbeafe;
+    color: #1e40af;
+}
+.page[data-page="profile"] .badge {
+    background: #fce7f3;
+    color: #9d174d;
+}
+.page[data-page="settings"] .badge {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+.page[data-page="messages"] .badge {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* 简单的淡入动画 */
+@keyframes fadeIn {
+    from { opacity: 0.5; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 底部提示 */
+.footnote {
+    margin-top: 2.5rem;
+    text-align: center;
+    color: #8b9eb0;
+    font-size: 0.9rem;
+    border-top: 1px solid #e9eef3;
+    padding-top: 1.5rem;
+}
+
+/* 响应式：小屏幕减少内边距和按钮尺寸 */
+@media (max-width: 600px) {
+    .card {
+        padding: 1.5rem 1.2rem 2rem;
+    }
+    .tab-btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 1rem;
+    }
+    .page h2 {
+        font-size: 1.5rem;
+    }
 }
 
 
-/*与class配合*/
-.textHeight{
-    font-family:微软雅黑;
-    font-size:30px;
-    color:green;
+
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/*这个样式仅能在h5标题中使用,同样与class配合*/
-h5.center {
-    color:paleturquoise;
+.size-card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 300px;
+    padding: 2rem 40px;
+    background-color: #F3EFE0;
+    border-radius: 20px;
+    font-family: sans-serif;
+    margin: 10px 10px 10px 10px;
+}
+.size-card.right{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 300px;
+    padding: 2rem 40px;
+    background-color: #F3EFE0;
+    border-radius: 20px;
+    font-family: sans-serif;
+    margin: 10px 10px 10px 10px;
+    grid-column: 3 / 4;
+    grid-row: 1 / 3;
 }
 
-/*与唯一标识符id配合*/
-#textFile{
-    color:indigo;
+.text-content{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.text-content h2{
+    margin: 0;
+    text-align: left;
+    font-size: 20px;
+    color: #0D5C4A;
+    font-weight: bold;
+}
+.text-content p{
+    margin: 0;
+    text-align: left;
+    font-size: 16px;
+    color: #5A7A72;
+    line-height: 1.5;
 }
 
-.card{
-    background-color:white;
-    width:auto;
-    height:auto;
-    padding:30px;
-    border-radius:15px;
-    text-align:center;
-    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+.icon-box{
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    background-color: #FCE5FF;
+    overflow: hidden;/*超出园的地方裁掉*/
+    border-radius: 50%;
 }
+.icon-box.right{
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    background-color: #FCE5FF;
+    overflow: hidden;/*超出园的地方裁掉*/
+    border-radius: 50%;
+    margin: 0 0 30px 0;
+}
+.icon-box img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,178 +1,173 @@
-<!DOCTYPE html>
-<html>
+﻿<!DOCTYPE html>
+<html lang="en">
     <head>
         <link rel="stylesheet" href="StyleSheet.css"/>
         <meta charset="utf-8"/>
         <title>标题</title>
-        <style type="text/css">
-            h1{color:blue;}
-            p{color:red}
-        </style>
     </head>
     <body>
         <div class="card">
-            <h1 title="悬停提示" style="text-align:center">Hello CSS</h1>
-            <h2 class="textHeight">二级标题</h2>
-            <h3 id="textFile">三级标题</h3>
-            <h4>四级标题</h4>
-            <h5 class="center">五级标题</h5>
-            <h6>六级标题</h6>
-            <input value="10" />
-            <br />
-            <br />
-            <button onclick="alert('Button click!')">
-                Click Me!
-            </button>
-
-            <hr />
-            <a>Link</a>
-            <a>空连接</a>
-            <!-- 现代浏览器出于安全考虑，网页不能直接读取绝对路径的文件，这个文件和.html在同一个目录下 -->
-            <br />
-            <img src="Resources/Images/潜水.gif"  width="231" height="192" />
-            <img src="Resources/Images/Lace_Conducting.webp"  width="215" height="199" />
-            <div style="display:flex;justify-content:center;gap:20px;">
-                <table border="1" cellpadding="10" align="left" 
-                       width="45%" height="200">
-                    <caption>One</caption>
-                    <thead>
-                        <tr>
-                            <th>1</th>
-                            <th colspan="2">2</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>22</td>
-                            <td>333</td>
-                        </tr>
-                        <tr>
-                            <td>111</td>
-                            <td>22</td>
-                            <td>3</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <table border="1" cellspacing="5" align="center" 
-                       width="45%" height="200">
-                    <caption>Two</caption>
-                    <tr>
-                        <th>一</th>
-                        <td>2</td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <th rowspan="2">二</th>
-                        <td>
-                            <p>一个段落</p>
-                        </td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Hello</td>
-                    </tr>
-                </table>
+            <div class="nav-tabs" role="tablist">
+<!--                <button class="tab-btn active" data-target="home" role="tab" aria-selected="true">🏠 首页</button>-->
+                <button class="tab-btn" data-target="profile" role="tab" aria-selected="false">👤 501&502</button>
+<!--                <button class="tab-btn" data-target="settings" role="tab" aria-selected="false">⚙️ 设置</button>-->
+<!--                <button class="tab-btn" data-target="messages" role="tab" aria-selected="false">💬 消息</button>-->
             </div>
-            <br />
-            <hr />
-            <p>
-                <b>粗体</b>
-                <em>着重</em>
-                <i>斜体</i>
-                <small>小号</small>
-                <strong>加重语气</strong>
-                <sub>下标</sub>
-                <sup>上标</sup>
-                <ins>插入</ins>
-                <del>删除</del>
-                <br />
-                <code>计算机代码</code>
-                <bdo dir="rtl">键盘码</bdo>
-            </p>
-            <div style="width:600px;display:flex;">
-                <ul style="list-style-type:square;width:100px;">
-                    <li>Coffee</li>
-                    <li>Tea</li>
-                    <li>Milk</li>
-                </ul>
-                <ul style="list-style-type:circle;width:100px;">
-                    <li>Coffee</li>
-                    <li>Tea</li>
-                    <li>Milk</li>
-                </ul>
-                <ol type="I" style="width:100px;">
-                    <li>Coffee</li>
-                    <li>Tea</li>
-                    <li>Milk</li>
-                    <li>Milk</li>
-                </ol>
-                <ol type="a" start="10" style="width:100px;">
-                    <li>Coffee</li>
-                    <li>Tea</li>
-                    <li>Milk</li>
-                </ol>
-                <dl style="width:200px;">
-                    <dt>一个自定义列表</dt>
-                    <dd>---描述</dd>
-                    <dt>第二个自定义列表</dt>
-                    <dd>---描述</dd>
-                </dl>
+            <div class="page-container">
+                <!-- 首页页面 -->
+                <div class="page" id="page-home" data-page="home" role="tabpanel">
+                    <h2>欢迎回到首页</h2>
+                    <p>这是首页的内容区域。当您点击上方的“首页”选项时，这个页面就会显示。所有页面都在同一个容器中通过显示和隐藏来切换。</p>
+                    <span class="badge">今日概览 · 3条动态</span>
+                </div>
+
+                <!-- 个人资料页面 -->
+                <div class="page" id="page-profile" data-page="profile" role="tabpanel">
+                    <h1 style="font-size: 40px;color: #025a4e;margin: 100px 0 100px 0;">关于设计和开发的一些想法、笔记。</h1>
+                    <div class="grid-container" style="">
+                        <div class="size-card">
+                            <div class="text-content">
+                                <h2>三餐四季</h2>
+                                <p>牛丫丫。</p>
+                            </div>
+                            <div class="icon-box">
+                                <img src="Resources/Images/cjp.jpg" alt="">
+                            </div>
+                        </div>
+                        <div class="size-card">
+                            <div class="text-content">
+                                <h2>Do</h2>
+                                <p>180°C暖男。</p>
+                            </div>
+                            <div class="icon-box">
+                                <img src="Resources/Images/zch.jpg" alt="">
+                            </div>
+                        </div>
+                        <div class="size-card right">
+                            <div class="icon-box right">
+                                <img src="Resources/Images/lzh.jpg" alt="">
+                            </div>
+                            <div class="text-content">
+                                <h2>辰兮阑礼`</h2>
+                                <p>We'll be all right,don't look sso sad。</p>
+                            </div>
+                        </div>
+                        <div class="size-card">
+                            <div class="text-content">
+                                <h2>ORANGE</h2>
+                                <p>牛爷爷。</p>
+                            </div>
+                            <div class="icon-box">
+                                <img src="Resources/Images/cq.jpg" alt="">
+                            </div>
+                        </div>
+                        <div class="size-card">
+                            <div class="text-content">
+                                <h2>龙行天下</h2>
+                                <p>李雄军。</p>
+                            </div>
+                            <div class="icon-box">
+                                <img src="Resources/Images/lxj.jpg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                        
+                    
+                </div>
+
+                <!-- 设置页面 -->
+                <div class="page" id="page-settings" data-page="settings" role="tabpanel">
+                    <h2>设置中心</h2>
+                    <p>管理你的偏好设置、通知选项、隐私控制等。每个标签页对应一个独立的内容区块，互不干扰，切换时非常流畅。</p>
+                    <span class="badge">深色模式 · 开启 / 语言：简体中文</span>
+                </div>
+
+                <!-- 消息页面 -->
+                <div class="page" id="page-messages" data-page="messages" role="tabpanel">
+                    <h2>消息列表</h2>
+                    <p>你收到了 2 条未读消息。点击上方“消息”标签即可查看。这个结构非常适合后台面板、用户中心或任何需要标签页导航的界面。</p>
+                    <span class="badge">未读消息 2 · 最近联系人：张经理</span>
+                </div>
             </div>
-            <form method="post" action="">
-                <textarea rows="5" cols="30">
-一个大的文本框。
-第&nbsp;二&nbsp;行
-</textarea>
-                <input type="button" value="Hello world" />
-                <hr />
-                <fieldset>
-                    <legend>表单示例</legend>
-                    <label>账号:</label>
-                    <input type="text" value="hochi" /><br />
-                    <label>密码:</label>
-                    <input type="password" value="20190808" /><br />
-                    <label>性别:</label>
-                    <input type="radio" name="se" checked />
-                    <label>男</label>
-                    <input type="radio" name="se" />
-                    <label>女</label><br />
-                    <input type="checkbox" checked />
-                    <label>订阅推送消息</label><br />
-                    <label>国家:</label>
-                    <select>
-                        <option value="CN">CN</option>
-                        <option value="USA" >USA</option>
-                        <option value="UK" selected>UK</option>
-                    </select>
-                    <br />
-                    <input type="submit" value="提交" />
-                    <input type="reset" value="重置" />
-                </fieldset>
-                <br />
-            </form>
-            <iframe name="iframe_a" width="400" height="150" frameborder="1">
-            </iframe>
-            <br />
-            <a href="https://www.runoob.com" target="iframe_a">RUNOOB.COM</a>
-
-            <br />
-            <script> document.write("hello world") </script>
-            <script>document.write("<p>段落</p>")</script>
-            <br />
-            <p id="scriptDemo">Script&sect;&nbsp;&nbsp;&nbsp;&nbsp;函数测试</p>
-            <script>
-                function myFunction() {
-                    x = document.getElementById("scriptDemo");//找到元素
-                    x.style.color = "#0096af";//改变样式
-                    x.innerHTML = "Java&amp;Scripts";
-                }
-            </script>
-            <button onclick="myFunction()">Click me</button>
-            <noscript>你的浏览器不支持或禁用了JavaScript</noscript>
-
         </div>
+
+        <script>
+            (function() {
+                // 获取所有选项按钮和所有页面区块
+                const tabButtons = document.querySelectorAll('.tab-btn');
+                const pages = document.querySelectorAll('.page');
+
+                // 切换函数：接收目标页面标识（例如 "home", "profile" 等）
+                function switchPage(targetPageId) {
+                    // 1. 移除所有页面的 active 类（隐藏所有页面）
+                    pages.forEach(page => {
+                        page.classList.remove('active');
+                    });
+
+                    // 2. 给目标页面加上 active 类（显示该页面）
+                    const targetPage = document.getElementById(`page-${targetPageId}`);
+                    if (targetPage) {
+                        targetPage.classList.add('active');
+                    } else {
+                        console.warn(`未找到 id 为 page-${targetPageId} 的页面`);
+                    }
+
+                    // 3. 更新按钮的激活状态（视觉高亮 + ARIA）
+                    tabButtons.forEach(btn => {
+                        const isActive = btn.dataset.target === targetPageId;
+                        btn.classList.toggle('active', isActive);
+                        // 更新无障碍属性
+                        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    });
+                }
+
+                // 为每个按钮添加点击监听
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const target = e.currentTarget.dataset.target;
+                        if (target) {
+                            switchPage(target);
+                        }
+                    });
+                });
+
+                // 确保每个按钮都可以通过键盘聚焦
+                tabButtons.forEach(btn => {
+                    btn.setAttribute('tabindex', '0'); // 已经是按钮，默认可聚焦，但明确一下
+                });
+
+                // 初始化：确保默认激活第一个标签页（与 HTML 中默认 active 一致）
+                // 但以防 HTML 中没有 active 或想强制同步，可以调用：
+                // 如果 HTML 中已经给第一个按钮和页面加了 active，则不需要额外操作。
+                // 但为了保证一致性，可以检测：
+                const activeBtn = document.querySelector('.tab-btn.active');
+                if (activeBtn) {
+                    const defaultTarget = activeBtn.dataset.target;
+                    // 检查对应页面是否 active，如果没有则同步
+                    const correspondingPage = document.getElementById(`page-${defaultTarget}`);
+                    if (correspondingPage && !correspondingPage.classList.contains('active')) {
+                        // 清除所有页面 active，再给对应页面加 active
+                        pages.forEach(p => p.classList.remove('active'));
+                        correspondingPage.classList.add('active');
+                    }
+                } else {
+                    // 如果没有任何按钮有 active 类，则默认激活第一个按钮和第一个页面
+                    if (tabButtons.length > 0 && pages.length > 0) {
+                        const firstBtn = tabButtons[0];
+                        const firstTarget = firstBtn.dataset.target;
+                        const firstPage = document.getElementById(`page-${firstTarget}`);
+                        if (firstPage) {
+                            tabButtons.forEach(btn => btn.classList.remove('active'));
+                            pages.forEach(p => p.classList.remove('active'));
+                            firstBtn.classList.add('active');
+                            firstBtn.setAttribute('aria-selected', 'true');
+                            firstPage.classList.add('active');
+                        }
+                    }
+                }
+            })();
+        </script>
+        
     </body>
-    
+
 </html>
